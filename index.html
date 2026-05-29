@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="initial-scale=1, shrink-to-fit=no, width=device-width" />
+  <meta name="description" content="Auth Template – Developed by David Abalaku using Rence Material UI" />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+
+  <!-- Rence Material CSS (Google Material Design 3 Framework) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/davidabalaku/material@main/dist/css/rence-material.min.css" />
+
+  <title>Auth Template – Rence Material UI</title>
+
+  <style>
+    /* Reset & Standard Styles */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f7f9fc;
+      background-image: radial-gradient(circle at 50% -20%, #e0eaff 0%, #f7f9fc 100%);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    /* Auth Tab Switching Logic */
+    #tab-login, #tab-signup, #tab-forgot { display: none; }
+    .panel, .illus-wrap { display: none; }
+
+    #tab-login:checked ~ .auth-card .panel-login,
+    #tab-login:checked ~ .auth-card .illus-login,
+    #tab-signup:checked ~ .auth-card .panel-signup,
+    #tab-signup:checked ~ .auth-card .illus-signup,
+    #tab-forgot:checked ~ .auth-card .panel-forgot,
+    #tab-forgot:checked ~ .auth-card .illus-forgot {
+      display: flex;
+    }
+
+    /* Primary Container Card */
+    .card.auth-card {
+      border: none;
+      border-radius: 28px;
+      width: 100%;
+      max-width: 380px;
+      background: #ffffff;
+      box-shadow: 0 10px 40px rgba(21, 45, 97, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header Illustration Styling */
+    .illus-wrap {
+      background-color: #eef2fb;
+      width: 100%;
+      height: 210px;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .illus-wrap svg.scene { width: 100%; height: 100%; display: block; }
+
+    /* Content Panels */
+    .panel {
+      padding: 22px 24px 20px;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .panel h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #1a202c;
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+
+    .panel p.sub {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    /* Custom Input Integration (Maintains requested screenshot style) */
+    .input-row {
+      display: flex;
+      align-items: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding: 12px 0;
+      gap: 14px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .input-row:focus-within {
+      border-color: #1a56f0;
+      transform: translateY(-1px);
+    }
+    .input-row .material-icons {
+      font-size: 22px;
+      color: #94a3b8;
+      transition: color 0.3s;
+    }
+    .input-row:focus-within .material-icons {
+      color: #1a56f0;
+    }
+    .input-row input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+      font-family: inherit;
+      color: #222;
+      background: transparent;
+    }
+    .input-row input::placeholder { color: #bbb; }
+
+    .input-row .toggle-pw {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      color: #cbd5e1;
+      transition: color 0.2s;
+    }
+    .input-row .toggle-pw:hover { color: #1a56f0; }
+
+    .row-forgot {
+      display: flex;
+      justify-content: flex-end;
+      margin: 0 0 14px;
+    }
+    .row-forgot label {
+      font-size: 12px;
+      color: #1a56f0;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .row-forgot label:hover { text-decoration: underline; }
+
+    /* Button Customization */
+    .btn-primary.btn-primary-auth {
+      background-color: #1a56f0;
+      border-color: #1a56f0;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      box-shadow: 0 4px 12px rgba(26, 86, 240, 0.25);
+      margin-top: 8px;
+      transition: all 0.2s ease;
+      text-transform: none;
+    }
+    .btn-primary.btn-primary-auth:hover {
+      background-color: #1545c0;
+      box-shadow: 0 6px 20px rgba(26, 86, 240, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 20px 0 16px;
+      color: #94a3b8;
+      font-size: 12px;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e2e8f0;
+    }
+
+    /* Social Integration */
+    .social-btn {
+      width: 54px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border: 1px solid #e2e8f0 !important;
+      transition: all 0.2s;
+    }
+    .social-btn:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1 !important;
+      transform: scale(1.05);
+    }
+
+    .footer-link {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      padding-top: 14px;
+    }
+    .footer-link label {
+      color: #1a56f0;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Recovery Workflow Features */
+    .otp-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin: 14px 0;
+    }
+    .otp-row input {
+      width: 44px;
+      height: 48px;
+      border: 1.5px solid #d5d5d5;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a56f0;
+      outline: none;
+      background: #f6f8ff;
+    }
+    .otp-row input:focus { border-color: #1a56f0; background: #fff; }
+
+    .steps { display: flex; gap: 6px; margin-bottom: 22px; }
+    .step-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #dde3f5;
+    }
+    .step-dot.active {
+      background: #1a56f0;
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    .strength-bar { display: flex; gap: 4px; margin: 4px 0 10px; }
+    .strength-bar span { flex: 1; height: 3px; border-radius: 2px; background: #e0e0e0; transition: background .3s; }
+    .strength-bar.weak span:nth-child(1) { background: #e53935; }
+    .strength-bar.fair span:nth-child(-n+2) { background: #fb8c00; }
+    .strength-bar.good span:nth-child(-n+3) { background: #43a047; }
+    .strength-bar.strong span { background: #1a56f0; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 380px) {
+      body { padding: 10px 8px; }
+      .auth-card { border-radius: 20px; }
+      .illus-wrap { height: 160px; }
+      .panel { padding: 18px 20px; }
+      .panel h1 { font-size: 22px; }
+      .btn-primary.btn-primary-auth { padding: 9px 12px; font-size: 13px; }
+      .otp-row input { width: 34px; height: 40px; }
+      .social-btn { width: 44px; height: 40px; }
+    }
+
+    @media (max-height: 680px) {
+      body { align-items: flex-start; padding-top: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+  <input type="radio" id="tab-login" name="auth-tab" checked />
+  <input type="radio" id="tab-signup" name="auth-tab" />
+  <input type="radio" id="tab-forgot" name="auth-tab" />
+
+  <div class="card auth-card">
+
+    <div class="illus-wrap illus-login">
+      <svg class="scene" viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="210" fill="#eef2fb"/>
+        <circle cx="300" cy="32" r="20" fill="none" stroke="#1a56f0" stroke-width="2" opacity=".3"/>
+        <polygon points="260,130 282,180 238,180" fill="none" stroke="#e53935" stroke-width="2" opacity=".55"/>
+        <rect x="32" y="158" width="26" height="26" rx="3" fill="none" stroke="#1a56f0" stroke-width="2" opacity=".45"/>
+        <circle cx="46" cy="88" r="5" fill="#00c853" opacity=".65"/>
+        <!-- person vector simplified -->
+        <rect x="136" y="142" width="92" height="64" rx="5" fill="#fff" stroke="#d0d8e8" stroke-width="1.2"/>
+        <polygon points="136,142 182,118 228,142 182,166" fill="#e8edf8" stroke="#d0d8e8" stroke-width="1.2"/>
+        <polygon points="228,142 182,166 182,206 228,182" fill="#d4ddf4" stroke="#d0d8e8" stroke-width="1.2"/>
+        <rect x="165" y="150" width="36" height="54" rx="9" fill="#1a3a7c"/>
+        <circle cx="184" cy="127" r="18" fill="#ffb3a1"/>
+        <path d="M166,122 Q170,102 184,106 Q198,102 202,122" fill="#e53935"/>
+        <rect x="188" y="110" width="32" height="26" rx="4" fill="#e53935" opacity=".85"/>
+      </svg>
+    </div>
+
+    <div class="illus-wrap illus-signup">
+      <svg class="scene" viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="210" fill="#eef2fb"/>
+        <ellipse cx="182" cy="64" rx="50" ry="62" fill="#1a3a7c"/>
+        <path d="M182,2 Q192,10 196,64 Q192,118 182,126 Q172,118 168,64 Q172,10 182,2" fill="#fff" opacity=".13"/>
+        <rect x="156" y="160" width="52" height="36" rx="7" fill="#c8a96e"/>
+        <circle cx="171" cy="154" r="9" fill="#ffb3a1"/>
+        <path d="M162,182 Q164,152 180,152 Q180,182 171,187Z" fill="#e53935"/>
+        <circle cx="195" cy="154" r="9" fill="#ffb3a1"/>
+        <path d="M186,182 Q186,152 204,152 Q206,182 195,187Z" fill="#3a8af0"/>
+      </svg>
+    </div>
+
+    <div class="illus-wrap illus-forgot">
+      <svg class="scene" viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="210" fill="#eef2fb"/>
+        <rect x="80" y="75" width="200" height="120" rx="12" fill="#fff" stroke="#dde3f5" stroke-width="2"/>
+        <polygon points="80,75 180,148 280,75" fill="#e8edf8" stroke="#dde3f5" stroke-width="2"/>
+        <rect x="162" y="118" width="36" height="28" rx="6" fill="#1a56f0"/>
+        <circle cx="180" cy="132" r="4" fill="#fff"/>
+      </svg>
+    </div>
+
+    <div class="panel panel-login">
+      <h1>Login</h1>
+      <div class="input-row">
+        <span class="material-icons">alternate_email</span>
+        <input type="email" placeholder="Email ID" autocomplete="email" />
+      </div>
+      <div class="input-row">
+        <span class="material-icons">lock_open</span>
+        <input type="password" id="login-password" placeholder="Password" autocomplete="current-password" />
+        <button type="button" class="toggle-pw" onclick="togglePw('login-password', this)">
+          <span class="material-icons">visibility_off</span>
+        </button>
+      </div>
+      <div class="row-forgot">
+        <label for="tab-forgot">Forgot?</label>
+      </div>
+      <button class="btn btn-primary btn-primary-auth ripple w-100">Login</button>
+      <div class="divider">Or, login with</div>
+      <div class="d-flex justify-content-center gap-3">
+        <button class="btn social-btn ripple">
+          <svg viewBox="0 0 48 48" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        </button>
+        <button class="btn social-btn ripple">
+          <svg viewBox="0 0 48 48" width="18" height="18"><circle cx="24" cy="24" r="24" fill="#1877F2"/><path fill="#fff" d="M28.5 25.5H25V38h-5V25.5h-3v-4.5h3v-2.7c0-3.3 1.9-5.3 5-5.3 1.5 0 3 .1 4.5.3v4.2h-2.5c-1.3 0-1.5.6-1.5 1.5V21h4l-.5 4.5z"/></svg>
+        </button>
+        <button class="btn social-btn ripple">
+          <svg viewBox="0 0 48 48" width="18" height="18"><path d="M34.3 25.5c0-4.3 3.5-6.4 3.7-6.5-2-3-5.1-3.4-6.2-3.5-2.6-.3-5.2 1.6-6.5 1.6-1.4 0-3.4-1.5-5.7-1.5-2.9 0-5.6 1.7-7.1 4.4-3 5.3-.8 13.1 2.2 17.4 1.4 2.1 3.2 4.4 5.4 4.3 2.2-.1 3-1.4 5.6-1.4 2.6 0 3.3 1.4 5.6 1.3 2.3 0 3.9-2.1 5.3-4.2 1.7-2.4 2.4-4.7 2.4-4.8-.1 0-4.7-1.9-4.7-7.1z"/><path d="M30.1 13.3c1.2-1.5 2-3.5 1.8-5.5-1.7.1-3.8 1.2-5 2.7-1.1 1.3-2.1 3.4-1.8 5.4 1.9.1 3.8-1 5-2.6z"/></svg>
+        </button>
+      </div>
+      <div class="footer-link">
+        New here? <label for="tab-signup">Register</label>
+      </div>
+    </div>
+
+    <div class="panel panel-signup">
+      <h1>Sign up</h1>
+      <div class="d-flex justify-content-center gap-3 mb-4">
+        <button class="btn social-btn ripple"><svg viewBox="0 0 48 48" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></button>
+        <button class="btn social-btn ripple"><svg viewBox="0 0 48 48" width="18" height="18"><circle cx="24" cy="24" r="24" fill="#1877F2"/><path fill="#fff" d="M28.5 25.5H25V38h-5V25.5h-3v-4.5h3v-2.7c0-3.3 1.9-5.3 5-5.3 1.5 0 3 .1 4.5.3v4.2h-2.5c-1.3 0-1.5.6-1.5 1.5V21h4l-.5 4.5z"/></svg></button>
+        <button class="btn social-btn ripple"><svg viewBox="0 0 48 48" width="18" height="18"><path d="M34.3 25.5c0-4.3 3.5-6.4 3.7-6.5-2-3-5.1-3.4-6.2-3.5-2.6-.3-5.2 1.6-6.5 1.6-1.4 0-3.4-1.5-5.7-1.5-2.9 0-5.6 1.7-7.1 4.4-3 5.3-.8 13.1 2.2 17.4 1.4 2.1 3.2 4.4 5.4 4.3 2.2-.1 3-1.4 5.6-1.4 2.6 0 3.3 1.4 5.6 1.3 2.3 0 3.9-2.1 5.3-4.2 1.7-2.4 2.4-4.7 2.4-4.8-.1 0-4.7-1.9-4.7-7.1z"/><path d="M30.1 13.3c1.2-1.5 2-3.5 1.8-5.5-1.7.1-3.8 1.2-5 2.7-1.1 1.3-2.1 3.4-1.8 5.4 1.9.1 3.8-1 5-2.6z"/></svg></button>
+      </div>
+      <div class="divider">Or, register with email</div>
+      <div class="input-row">
+        <span class="material-icons">account_circle</span>
+        <input type="text" placeholder="Full name" />
+      </div>
+      <div class="input-row">
+        <span class="material-icons">alternate_email</span>
+        <input type="email" placeholder="Email ID" />
+      </div>
+      <div class="input-row">
+        <span class="material-icons">lock_open</span>
+        <input type="password" id="reg-password" placeholder="Password" oninput="checkStrength(this.value)" />
+        <button type="button" class="toggle-pw" onclick="togglePw('reg-password', this)"><span class="material-icons">visibility_off</span></button>
+      </div>
+      <div class="strength-bar" id="strength-bar"><span></span><span></span><span></span><span></span></div>
+      <button class="btn btn-primary btn-primary-auth ripple w-100">Create Account</button>
+      <div class="footer-link">
+        Already have an account? <label for="tab-login">Login</label>
+      </div>
+    </div>
+
+    <div class="panel panel-forgot">
+      <div id="fp-step1">
+        <h1>Forgot Password</h1>
+        <p class="sub">Enter your email for the reset code.</p>
+        <div class="input-row">
+          <span class="material-icons">alternate_email</span>
+          <input type="email" placeholder="Email ID" />
+        </div>
+        <button class="btn btn-primary btn-primary-auth ripple w-100" onclick="fpNext(1)">Send Code</button>
+        <div class="footer-link">
+          <label for="tab-login">Back to Login</label>
+        </div>
+      </div>
+      <div id="fp-step2" style="display:none;">
+        <h1>Verify Code</h1>
+        <p class="sub">Enter the 4-digit code sent.</p>
+        <div class="otp-row">
+          <input type="text" maxlength="1" id="o1" oninput="otpMove(this,'o2')"/><input type="text" maxlength="1" id="o2" oninput="otpMove(this,'o3')"/><input type="text" maxlength="1" id="o3" oninput="otpMove(this,'o4')"/><input type="text" maxlength="1" id="o4" />
+        </div>
+        <button class="btn btn-primary btn-primary-auth ripple w-100" onclick="fpNext(2)">Verify</button>
+      </div>
+      <div id="fp-step3" style="display:none;">
+        <h1>New Password</h1>
+        <div class="input-row"><input type="password" placeholder="New Password" /></div>
+        <button class="btn btn-primary btn-primary-auth ripple w-100" onclick="fpFinish()">Reset</button>
+      </div>
+      <div id="fp-success" style="display:none; text-align:center;">
+        <h1>Reset Done!</h1>
+        <label for="tab-login" class="btn btn-primary btn-primary-auth ripple w-100">Login Now</label>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/davidabalaku/material@main/dist/js/rence-material.min.js"></script>
+
+  <script>
+    function togglePw(id, b) {
+      const i = document.getElementById(id);
+      const icon = b.querySelector('.material-icons');
+      i.type = i.type === 'password' ? 'text' : 'password';
+      icon.textContent = i.type === 'password' ? 'visibility_off' : 'visibility';
+    }
+    function checkStrength(v) {
+      const b = document.getElementById('strength-bar');
+      b.className = 'strength-bar';
+      if(!v) return;
+      let s = 0;
+      if(v.length >= 8) s++;
+      if(/[A-Z]/.test(v)) s++;
+      if(/[0-9]/.test(v)) s++;
+      const l = ['', 'weak', 'fair', 'good', 'strong'];
+      if(s) b.classList.add(l[s] || 'strong');
+    }
+    function otpMove(c, n) { if(c.value && n) document.getElementById(n).focus(); }
+    function fpNext(s) {
+      document.getElementById('fp-step'+s).style.display = 'none';
+      document.getElementById('fp-step'+(s+1)).style.display = 'block';
+    }
+    function fpFinish() {
+      document.getElementById('fp-step3').style.display = 'none';
+      document.getElementById('fp-success').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
